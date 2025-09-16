@@ -1,0 +1,54 @@
+class User {
+attributes :
+- user_id    : long
+- name       : String
+- phoneNumber: password
+- user_Type  : UserType
+}
+enum UserType {
+   ADMIN,
+   CUSTOMER;
+}
+class Expense {
+ attributes :
+ - id :long
+ - description : String
+ - amount      : double
+ - whoPaid     : List<UserExpense>
+ - whoHasToPay : List<UserExpense>
+ - group       : Group
+}
+
+class Group {
+ attributes :
+ - id  :long
+ - users : List<User>
+ - created_by :User
+ - expenses   :List<Expense>
+}
+
+enum ExpenseType {
+  OWES,
+  OWNED
+}
+
+class UserExpense {
+  attributes :
+  - id  :long
+  - user :User
+  - expense : Expense
+  - amount  :double
+  - expenseType : ExpenseType
+}
+
+interface SettleUpStrategy {
++ settleUpGroup(expenses : List<Expense>) : List<Transaction>
+}
+
+class BruteForSettleUpStrategy implements SettleUpStrategy{
+ + settleUpGroup(expenses : List<Expense>) : List<Transaction>
+}
+
+class TwoBucketSettleUpStrategy implements SettleUpStrategy{
+ + settleUpGroup(expenses : List<Expense>) : List<Transaction>
+}
